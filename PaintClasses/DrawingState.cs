@@ -1,11 +1,18 @@
-﻿using System.Windows;
-using System.Windows.Media;
-
-namespace PaintClasses
+﻿public class DrawingState
 {
-    public class DrawingState
+    private readonly List<UIElement> elements = new();
+
+    public IReadOnlyList<UIElement> Elements => elements;
+
+    public Brush Background { get; set; }
+
+    public void AddElement(UIElement element)
     {
-        public List<UIElement> Elements = new List<UIElement>();
-        public Brush Background { get; set; }
+        elements.Add(element);
+    }
+
+    public void RemoveElement(UIElement element)
+    {
+        elements.Remove(element);
     }
 }
