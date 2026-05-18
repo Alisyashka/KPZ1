@@ -1,8 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Paint"
+    "\\Paint",
+    "\\PaintClasses"
   ],
-  "SelectedNode": "\\Paint\\Paint.sln",
+  "SelectedNode": "\\PaintClasses\\UndoStep.cs",
   "PreviewInSolutionExplorer": false
 }
