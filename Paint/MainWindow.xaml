@@ -1,0 +1,105 @@
+﻿<Window x:Class="Paint.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Paint"
+        xmlns:hw="http://schemas.hpod9.com/haley/wpf"
+        xmlns:hm="http://schemas.hpod9.com/haley/mvvm"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Paint" Height="500" Width="900" Icon="img/palette.ico"
+        Background="#f0f0f0">
+
+    <Window.Resources>
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#e0e0e0"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="6,3"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="#aaa"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border Background="White" DockPanel.Dock="Top" BorderBrush="#ddd" BorderThickness="0 0 0 1" Padding="10">
+            <WrapPanel VerticalAlignment="Top" Orientation="Horizontal" HorizontalAlignment="Left">
+
+                <GroupBox Header="Фігура" Margin="5">
+                    <StackPanel Orientation="Vertical">
+                        <ComboBox x:Name="Shapes" Width="120" IsReadOnly="True">
+                            <ComboBoxItem Content="Коло" />
+                            <ComboBoxItem Content="Прямокутник" />
+                            <ComboBoxItem Content="Еліпс" />
+                        </ComboBox>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Розмір пензля" Margin="5">
+                    <StackPanel Orientation="Vertical">
+                        <ComboBox x:Name="SizeChoice"
+                                  Width="80"
+                                  IsReadOnly="True"
+                                  SelectedIndex="0"
+                                  SelectionChanged="SizeChoice_SelectionChanged">
+                            <sys:String>3</sys:String>
+                            <sys:String>4</sys:String>
+                            <sys:String>5</sys:String>
+                            <sys:String>6</sys:String>
+                            <sys:String>7</sys:String>
+                            <sys:String>8</sys:String>
+                            <sys:String>9</sys:String>
+                            <sys:String>11</sys:String>
+                            <sys:String>12</sys:String>
+                            <sys:String>14</sys:String>
+                            <sys:String>16</sys:String>
+                        </ComboBox>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Інструменти" Margin="5">
+                    <WrapPanel>
+                        <Button x:Name="BrushButton" Content="Пензль" Width="75" Height="48" Click="ToolButton_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                        <Button x:Name="FillButton" Content="Заливка" Width="60" Height="48" Click="ToolButton_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                        <Button x:Name="EraserButton" Content="Ластик" Width="60" Height="48" Click="ToolButton_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                        <Button x:Name="PipetteButton" Content="Піпетка" Width="60" Height="48" Click="ToolButton_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                    </WrapPanel>
+                </GroupBox>
+
+                <GroupBox Header="Колір" Margin="5">
+                    <hw:ColorPickerButton x:Name="CPick" Width="120" Height="48" Margin="5" Content="RGB колесо" MouseLeave="CPick_MouseLeave"/>
+                </GroupBox>
+
+                <GroupBox Header="Дії" Margin="5">
+                    <StackPanel>
+                        <Button Content="Назад" Width="102" Height="24" Click="UnDoStep" Style="{StaticResource RoundedButtonStyle}"/>
+                        <Button Content="Очистити" Width="102" Height="24" Click="ClearAll" Style="{StaticResource RoundedButtonStyle}"/>
+                    </StackPanel>
+                </GroupBox>
+            </WrapPanel>
+        </Border>
+
+        <Border Background="White" Margin="10" CornerRadius="5" BorderBrush="#ccc" BorderThickness="1">
+            <Canvas x:Name="canvas" Background="White"
+                    MouseDown="Canvas_MouseDown"
+                    MouseMove="Canvas_MouseMove"
+                    MouseUp="Canvas_MouseUp"/>
+        </Border>
+    </DockPanel>
+</Window>
